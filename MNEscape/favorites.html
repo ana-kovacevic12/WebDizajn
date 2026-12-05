@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="cnr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Omiljeno - MNEscape</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Inter:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/translations.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/favorites.js" defer></script>
+</head>
+<body data-page="favorites">
+<header class="site-header">
+  <a class="skip-link" href="#main" data-i18n="nav.skip"></a>
+  <div class="container header-inner">
+    <a class="logo" href="index.html">MNE<em>scape</em></a>
+    <nav class="nav" id="nav" data-i18n-aria="nav.menu">
+      <a href="index.html" data-i18n="nav.home"></a>
+      <a href="destinations.html" data-i18n="nav.destinations"></a>
+      <a href="planner.html" data-i18n="nav.planner"></a>
+      <a href="favorites.html" aria-current="page" data-i18n="nav.favorites"></a>
+      <a href="about.html" data-i18n="nav.about"></a>
+    </nav>
+    <label class="visually-hidden" for="lang" data-i18n="nav.language"></label>
+    <select id="lang" class="lang">
+      <option value="me">ME</option><option value="en">EN</option><option value="fr">FR</option>
+      <option value="tr">TR</option><option value="it">IT</option><option value="ru">RU</option>
+    </select>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav" data-i18n-aria="nav.menu">☰</button>
+  </div>
+</header>
+<main id="main">
+  <section class="hero small">
+    <div class="hero-bg" data-wiki="Sveti Stefan"></div>
+    <div class="container hero-text">
+      <h1 data-i18n="fav.title"></h1>
+      <p data-i18n="fav.subtitle"></p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <p class="center" id="fav-tools" hidden>
+        <button class="btn" id="add-all" data-i18n="fav.addAll"></button>
+        <a class="btn btn-outline" href="planner.html#results" data-i18n="fav.itinerary"></a>
+      </p>
+      <div class="grid" id="fav-grid"></div>
+      <div class="empty" id="fav-empty" hidden>
+        <p class="big-icon">♡</p>
+        <h2 data-i18n="fav.emptyTitle"></h2>
+        <p data-i18n="fav.emptyText"></p>
+        <a class="btn btn-gold" href="destinations.html" data-i18n="fav.explore"></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="logo" href="index.html">MNE<em>scape</em></a>
+      <p data-i18n="footer.desc"></p>
+    </div>
+    <nav class="footer-links" data-i18n-aria="nav.menu">
+      <a href="index.html" data-i18n="nav.home"></a> <a href="destinations.html" data-i18n="nav.destinations"></a> <a href="planner.html" data-i18n="nav.planner"></a>
+      <a href="favorites.html" data-i18n="nav.favorites"></a> <a href="about.html" data-i18n="nav.about"></a>
+    </nav>
+    <address>
+      <b data-i18n="footer.contact"></b>
+      <a href="mailto:hello@mnescape.me">hello@mnescape.me</a>
+      <a href="tel:+38233000000">+382 33 000 000</a>
+      <span data-i18n="footer.location"></span>
+      <span class="social">
+        <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+        <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+        <a href="https://www.youtube.com" target="_blank" rel="noopener" aria-label="YouTube">YT</a>
+      </span>
+    </address>
+  </div>
+  <p class="footer-bottom">© 2026 MNEscape</p>
+</footer>
+<dialog id="details" class="modal"></dialog>
+</body>
+</html>

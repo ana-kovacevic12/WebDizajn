@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="cnr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planer putovanja - MNEscape</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Inter:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
+  <script src="js/translations.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/planner.js" defer></script>
+</head>
+<body data-page="planner">
+<header class="site-header">
+  <a class="skip-link" href="#main" data-i18n="nav.skip"></a>
+  <div class="container header-inner">
+    <a class="logo" href="index.html">MNE<em>scape</em></a>
+    <nav class="nav" id="nav" data-i18n-aria="nav.menu">
+      <a href="index.html" data-i18n="nav.home"></a>
+      <a href="destinations.html" data-i18n="nav.destinations"></a>
+      <a href="planner.html" aria-current="page" data-i18n="nav.planner"></a>
+      <a href="favorites.html" data-i18n="nav.favorites"></a>
+      <a href="about.html" data-i18n="nav.about"></a>
+    </nav>
+    <label class="visually-hidden" for="lang" data-i18n="nav.language"></label>
+    <select id="lang" class="lang">
+      <option value="me">ME</option><option value="en">EN</option><option value="fr">FR</option>
+      <option value="tr">TR</option><option value="it">IT</option><option value="ru">RU</option>
+    </select>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav" data-i18n-aria="nav.menu">☰</button>
+  </div>
+</header>
+<main id="main">
+  <section class="hero small">
+    <div class="hero-bg" data-wiki="Durmitor"></div>
+    <div class="container hero-text">
+      <h1 data-i18n="plan.title"></h1>
+      <p data-i18n="plan.subtitle"></p>
+    </div>
+  </section>
+  <section class="section sand">
+    <div class="container">
+      <form id="planner" class="planner" novalidate>
+      <p class="note" data-i18n="plan.required"></p>
+      <h2 class="step"><span>1</span> <span data-i18n="plan.step1"></span></h2>
+        <fieldset aria-describedby="err-duration">
+          <legend data-i18n="plan.duration"></legend>
+          <div class="options">
+          <label class="option"><input type="radio" name="duration" value="1"><span><b data-i18n="dur.1"></b></span></label>
+          <label class="option"><input type="radio" name="duration" value="3"><span><b data-i18n="dur.3"></b></span></label>
+          <label class="option"><input type="radio" name="duration" value="5"><span><b data-i18n="dur.5"></b></span></label>
+          <label class="option"><input type="radio" name="duration" value="7"><span><b data-i18n="dur.7"></b></span></label>
+          <label class="option"><input type="radio" name="duration" value="10"><span><b data-i18n="dur.10"></b></span></label>
+          </div>
+          <p class="error" id="err-duration" role="alert" hidden></p>
+        </fieldset>
+        <fieldset aria-describedby="err-budget">
+          <legend data-i18n="plan.budget"></legend>
+          <div class="options">
+          <label class="option"><input type="radio" name="budget" value="1"><span><b data-i18n="bud.1"></b><small data-i18n="bud.1d"></small></span></label>
+          <label class="option"><input type="radio" name="budget" value="2"><span><b data-i18n="bud.2"></b><small data-i18n="bud.2d"></small></span></label>
+          <label class="option"><input type="radio" name="budget" value="3"><span><b data-i18n="bud.3"></b><small data-i18n="bud.3d"></small></span></label>
+          <label class="option"><input type="radio" name="budget" value="4"><span><b data-i18n="bud.4"></b><small data-i18n="bud.4d"></small></span></label>
+          </div>
+          <p class="error" id="err-budget" role="alert" hidden></p>
+        </fieldset>
+      <h2 class="step"><span>2</span> <span data-i18n="plan.step2"></span></h2>
+        <fieldset aria-describedby="err-interests">
+          <legend data-i18n="plan.interests"></legend>
+          <div class="options">
+          <label class="option"><input type="checkbox" name="interests" value="beach"><span><b data-i18n="int.beach"></b></span></label>
+          <label class="option"><input type="checkbox" name="interests" value="nature"><span><b data-i18n="int.nature"></b></span></label>
+          <label class="option"><input type="checkbox" name="interests" value="mountain"><span><b data-i18n="int.mountain"></b></span></label>
+          <label class="option"><input type="checkbox" name="interests" value="culture"><span><b data-i18n="int.culture"></b></span></label>
+          <label class="option"><input type="checkbox" name="interests" value="adventure"><span><b data-i18n="int.adventure"></b></span></label>
+          <label class="option"><input type="checkbox" name="interests" value="food"><span><b data-i18n="int.food"></b></span></label>
+          <label class="option"><input type="checkbox" name="interests" value="nightlife"><span><b data-i18n="int.nightlife"></b></span></label>
+          <label class="option"><input type="checkbox" name="interests" value="rural"><span><b data-i18n="int.rural"></b></span></label>
+          </div>
+          <p class="error" id="err-interests" role="alert" hidden></p>
+        </fieldset>
+        <fieldset aria-describedby="err-style">
+          <legend data-i18n="plan.style"></legend>
+          <div class="options">
+          <label class="option"><input type="radio" name="style" value="relaxed"><span><i>☕</i><b data-i18n="style.relaxed"></b></span></label>
+          <label class="option"><input type="radio" name="style" value="balanced"><span><i>⚖️</i><b data-i18n="style.balanced"></b></span></label>
+          <label class="option"><input type="radio" name="style" value="adventurous"><span><i>⚡</i><b data-i18n="style.adventurous"></b></span></label>
+          </div>
+          <p class="error" id="err-style" role="alert" hidden></p>
+        </fieldset>
+      <h2 class="step"><span>3</span> <span data-i18n="plan.step3"></span></h2>
+        <fieldset aria-describedby="err-region">
+          <legend data-i18n="plan.region"></legend>
+          <div class="options">
+          <label class="option"><input type="radio" name="region" value="coast"><span><b data-i18n="region.coast"></b></span></label>
+          <label class="option"><input type="radio" name="region" value="central"><span><b data-i18n="region.central"></b></span></label>
+          <label class="option"><input type="radio" name="region" value="north"><span><b data-i18n="region.north"></b></span></label>
+          <label class="option"><input type="radio" name="region" value="all"><span><b data-i18n="region.all"></b></span></label>
+          </div>
+          <p class="error" id="err-region" role="alert" hidden></p>
+        </fieldset>
+        <fieldset aria-describedby="err-acc">
+          <legend data-i18n="plan.acc"></legend>
+          <div class="options">
+          <label class="option"><input type="checkbox" name="acc" value="hotel"><span><i>🏨</i><b data-i18n="acc.hotel"></b><small data-i18n="accd.hotel"></small></span></label>
+          <label class="option"><input type="checkbox" name="acc" value="rural"><span><i>🏡</i><b data-i18n="acc.rural"></b><small data-i18n="accd.rural"></small></span></label>
+          <label class="option"><input type="checkbox" name="acc" value="lodge"><span><i>🛖</i><b data-i18n="acc.lodge"></b><small data-i18n="accd.lodge"></small></span></label>
+          <label class="option"><input type="checkbox" name="acc" value="apartment"><span><i>🏢</i><b data-i18n="acc.apartment"></b><small data-i18n="accd.apartment"></small></span></label>
+          <label class="option"><input type="checkbox" name="acc" value="boutique"><span><i>🏰</i><b data-i18n="acc.boutique"></b><small data-i18n="accd.boutique"></small></span></label>
+          <label class="option"><input type="checkbox" name="acc" value="camping"><span><i>⛺</i><b data-i18n="acc.camping"></b><small data-i18n="accd.camping"></small></span></label>
+          </div>
+          <p class="error" id="err-acc" role="alert" hidden></p>
+        </fieldset>
+      <h2 class="step"><span>4</span> <span data-i18n="plan.step4"></span></h2>
+        <fieldset aria-describedby="err-group">
+          <legend data-i18n="plan.group"></legend>
+          <div class="options">
+          <label class="option"><input type="radio" name="group" value="solo"><span><b data-i18n="group.solo"></b></span></label>
+          <label class="option"><input type="radio" name="group" value="couple"><span><b data-i18n="group.couple"></b></span></label>
+          <label class="option"><input type="radio" name="group" value="friends"><span><b data-i18n="group.friends"></b></span></label>
+          <label class="option"><input type="radio" name="group" value="family"><span><b data-i18n="group.family"></b></span></label>
+          </div>
+          <p class="error" id="err-group" role="alert" hidden></p>
+        </fieldset>
+        <fieldset aria-describedby="err-discovery">
+          <legend data-i18n="plan.discovery"></legend>
+          <div class="options">
+          <label class="option"><input type="radio" name="discovery" value="popular"><span><b data-i18n="disc.popular"></b></span></label>
+          <label class="option"><input type="radio" name="discovery" value="mix"><span><b data-i18n="disc.mix"></b></span></label>
+          <label class="option"><input type="radio" name="discovery" value="hidden"><span><b data-i18n="disc.hidden"></b></span></label>
+          </div>
+          <p class="error" id="err-discovery" role="alert" hidden></p>
+        </fieldset>
+      <button type="submit" class="btn btn-gold big" data-i18n="plan.generate"></button>
+      </form>
+    </div>
+  </section>
+  <section class="section" id="results" hidden></section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="logo" href="index.html">MNE<em>scape</em></a>
+      <p data-i18n="footer.desc"></p>
+    </div>
+    <nav class="footer-links" data-i18n-aria="nav.menu">
+      <a href="index.html" data-i18n="nav.home"></a> <a href="destinations.html" data-i18n="nav.destinations"></a> <a href="planner.html" data-i18n="nav.planner"></a>
+      <a href="favorites.html" data-i18n="nav.favorites"></a> <a href="about.html" data-i18n="nav.about"></a>
+    </nav>
+    <address>
+      <b data-i18n="footer.contact"></b>
+      <a href="mailto:hello@mnescape.me">hello@mnescape.me</a>
+      <a href="tel:+38233000000">+382 33 000 000</a>
+      <span data-i18n="footer.location"></span>
+      <span class="social">
+        <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+        <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+        <a href="https://www.youtube.com" target="_blank" rel="noopener" aria-label="YouTube">YT</a>
+      </span>
+    </address>
+  </div>
+  <p class="footer-bottom">© 2026 MNEscape </p>
+</footer>
+<dialog id="details" class="modal"></dialog>
+</body>
+</html>
