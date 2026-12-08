@@ -3,7 +3,7 @@
 const form = $('#planner');
 const QUESTIONS = ['duration', 'budget', 'interests', 'style', 'region', 'acc', 'group', 'discovery'];
 // koliko dana plan stvarno ima (za 10 dana pravimo 9 da ne bude previse praznih)
-const DAYS = { 1: 1, 3: 3, 5: 5, 7: 7, 10: 9 };
+const DAYS = { 1: 1, 3: 3, 5: 5, 7: 7, 10: 10 };
 
 // unaprijed popunjeni odgovori za kartice sa pocetne (?preset=...)
 const PRESETS = {
