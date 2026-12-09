@@ -1,0 +1,205 @@
+<!doctype html>
+
+<html lang="cnr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MNEscape - Crna Gora po tvom</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Inter:wght@400;600&display=swap">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
+  
+  <script src="js/translations.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/home.js" defer></script>
+  <script src="js/map.js" defer></script>
+</head>
+<body data-page="home">
+
+<header class="site-header">
+  
+  <a class="skip-link" href="#main" data-i18n="nav.skip"></a>
+  <div class="container header-inner">
+    <a class="logo" href="index.html">MNE<em>scape</em></a>
+    
+    <nav class="nav" id="nav" data-i18n-aria="nav.menu">
+      <a href="index.html" aria-current="page" data-i18n="nav.home"></a>
+      <a href="destinations.html" data-i18n="nav.destinations"></a>
+      <a href="planner.html" data-i18n="nav.planner"></a>
+      <a href="favorites.html" data-i18n="nav.favorites"></a>
+      <a href="about.html" data-i18n="nav.about"></a>
+    </nav>
+    <label class="visually-hidden" for="lang" data-i18n="nav.language"></label>
+    
+    <select id="lang" class="lang">
+      <option value="me">ME</option><option value="en">EN</option><option value="fr">FR</option>
+      <option value="tr">TR</option><option value="it">IT</option><option value="ru">RU</option>
+    </select>
+    
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav" data-i18n-aria="nav.menu">☰</button>
+  </div>
+</header>
+
+<main id="main">
+  
+  <section class="hero">
+    <div class="hero-bg" data-wiki="Bay of Kotor"></div>
+    <div class="container hero-text">
+      <p class="eyebrow" data-i18n="hero.eyebrow"></p>
+      <h1 data-i18n="hero.title"></h1>
+      <p data-i18n="hero.subtitle"></p>
+      <a class="btn btn-gold" href="planner.html" data-i18n="hero.cta"></a>
+      <a class="btn btn-light" href="destinations.html" data-i18n="hero.cta2"></a>
+    </div>
+  </section>
+
+  
+  <section class="section sand">
+    <div class="container">
+      <h2 data-i18n="insp.title"></h2><div class="ornament"></div>
+      <p class="lead" data-i18n="insp.subtitle"></p>
+      <div class="grid">
+      <article class="card">
+        <div class="photo card-img"><img data-wiki="Petrovac na Moru" alt="Petrovac" loading="lazy"></div>
+        <div class="card-body"><h3 data-i18n="insp.coastal"></h3><p data-i18n="insp.coastalDesc"></p>
+          <a class="btn" href="planner.html?preset=coastal" data-i18n="insp.btn"></a></div>
+      </article>
+      <article class="card">
+        <div class="photo card-img"><img data-wiki="Bobotov Kuk" alt="Bobotov kuk, Durmitor" loading="lazy"></div>
+        <div class="card-body"><h3 data-i18n="insp.mountain"></h3><p data-i18n="insp.mountainDesc"></p>
+          <a class="btn" href="planner.html?preset=mountain" data-i18n="insp.btn"></a></div>
+      </article>
+      <article class="card">
+        <div class="photo card-img"><img data-wiki="Cetinje Monastery" alt="Cetinjski manastir" loading="lazy"></div>
+        <div class="card-body"><h3 data-i18n="insp.cultural"></h3><p data-i18n="insp.culturalDesc"></p>
+          <a class="btn" href="planner.html?preset=cultural" data-i18n="insp.btn"></a></div>
+      </article>
+      <article class="card">
+        <div class="photo card-img"><img data-wiki="Njeguši" alt="Njeguši" loading="lazy"></div>
+        <div class="card-body"><h3 data-i18n="insp.hidden"></h3><p data-i18n="insp.hiddenDesc"></p>
+          <a class="btn" href="planner.html?preset=hidden" data-i18n="insp.btn"></a></div>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 data-i18n="popular.title"></h2><div class="ornament"></div>
+      <p class="lead" data-i18n="popular.subtitle"></p>
+      
+      <div class="grid" id="popular"></div>
+      <p class="center"><a class="btn btn-outline" href="destinations.html" data-i18n="popular.all"></a></p>
+    </div>
+  </section>
+
+  
+  <section class="section navy" id="mapa">
+    <div class="container">
+      <h2 data-i18n="map.title"></h2><div class="ornament"></div>
+      <p class="lead" data-i18n="map.subtitle"></p>
+      <div class="map-wrap">
+        <div id="map" class="map"></div>
+        <aside class="map-side">
+          
+          <div id="map-panel" class="map-panel" aria-live="polite">
+            <div class="panel-body"><h3 data-i18n="map.emptyTitle"></h3><p data-i18n="map.emptyText"></p></div>
+          </div>
+          <h3 class="list-title" data-i18n="map.list"></h3>
+          <ul id="map-list" class="map-list"></ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="section sand">
+    <div class="container">
+      <h2 data-i18n="why.title"></h2><div class="ornament"></div>
+      <div class="grid three">
+        <article class="feature"><span>✨</span><h3 data-i18n="why.1"></h3><p data-i18n="why.1d"></p></article>
+        <article class="feature"><span>🗺️</span><h3 data-i18n="why.2"></h3><p data-i18n="why.2d"></p></article>
+        <article class="feature"><span>💎</span><h3 data-i18n="why.3"></h3><p data-i18n="why.3d"></p></article>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="quote">
+    <div class="hero-bg" data-wiki="Durmitor"></div>
+    <div class="container hero-text">
+      <h2 data-i18n="quote.title"></h2>
+      <p data-i18n="quote.text"></p>
+      <a class="btn btn-gold" href="planner.html" data-i18n="quote.cta"></a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 data-i18n="rev.title"></h2><div class="ornament"></div>
+      <p class="lead" data-i18n="rev.subtitle"></p>
+      <p class="note center" data-i18n="rev.note"></p>
+      <div class="grid">
+      <article class="review">
+        <p class="stars" aria-label="5/5">★★★★★</p>
+        <blockquote data-i18n="rev.1"></blockquote>
+        <p class="author"><span class="avatar">G</span><b>Giulia</b> · <span data-i18n="country.italy"></span></p>
+        <p class="meta">📍 Kotor · Perast · Žabljak</p>
+      </article>
+      <article class="review">
+        <p class="stars" aria-label="5/5">★★★★★</p>
+        <blockquote data-i18n="rev.2"></blockquote>
+        <p class="author"><span class="avatar">L</span><b>Lukas</b> · <span data-i18n="country.germany"></span></p>
+        <p class="meta">📍 Plužine · Pivsko jezero</p>
+      </article>
+      <article class="review">
+        <p class="stars" aria-label="5/5">★★★★★</p>
+        <blockquote data-i18n="rev.3"></blockquote>
+        <p class="author"><span class="avatar">A</span><b>Amélie</b> · <span data-i18n="country.france"></span></p>
+        <p class="meta">📍 Budva · Durmitor · Cetinje</p>
+      </article>
+      <article class="review">
+        <p class="stars" aria-label="4/5">★★★★☆</p>
+        <blockquote data-i18n="rev.4"></blockquote>
+        <p class="author"><span class="avatar">E</span><b>Emre</b> · <span data-i18n="country.turkey"></span></p>
+        <p class="meta">📍 Virpazar · Ulcinj</p>
+      </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="logo" href="index.html">MNE<em>scape</em></a>
+      <p data-i18n="footer.desc"></p>
+    </div>
+    <nav class="footer-links" data-i18n-aria="nav.menu">
+      <a href="index.html" data-i18n="nav.home"></a> <a href="destinations.html" data-i18n="nav.destinations"></a> <a href="planner.html" data-i18n="nav.planner"></a>
+      <a href="favorites.html" data-i18n="nav.favorites"></a> <a href="about.html" data-i18n="nav.about"></a>
+    </nav>
+    <address>
+      <b data-i18n="footer.contact"></b>
+      <a href="mailto:hello@mnescape.me">hello@mnescape.me</a>
+      <a href="tel:+38233000000">+382 33 000 000</a>
+      <span data-i18n="footer.location"></span>
+      <span class="social">
+        <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+        <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+        <a href="https://www.youtube.com" target="_blank" rel="noopener" aria-label="YouTube">YT</a>
+      </span>
+    </address>
+  </div>
+  <p class="footer-bottom">© 2026 MNEscape</p>
+</footer>
+
+<dialog id="details" class="modal"></dialog>
+</body>
+</html>

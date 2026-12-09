@@ -1,0 +1,132 @@
+<!doctype html>
+
+<html lang="cnr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>O nama - MNEscape</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Inter:wght@400;600&display=swap">
+  
+  <link rel="stylesheet" href="css/style.css">
+  
+  <script src="js/translations.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+
+</head>
+<body data-page="about">
+
+<header class="site-header">
+  
+  <a class="skip-link" href="#main" data-i18n="nav.skip"></a>
+  <div class="container header-inner">
+    <a class="logo" href="index.html">MNE<em>scape</em></a>
+    
+    <nav class="nav" id="nav" data-i18n-aria="nav.menu">
+      <a href="index.html" data-i18n="nav.home"></a>
+      <a href="destinations.html" data-i18n="nav.destinations"></a>
+      <a href="planner.html" data-i18n="nav.planner"></a>
+      <a href="favorites.html" data-i18n="nav.favorites"></a>
+      <a href="about.html" aria-current="page" data-i18n="nav.about"></a>
+    </nav>
+    <label class="visually-hidden" for="lang" data-i18n="nav.language"></label>
+    
+    <select id="lang" class="lang">
+      <option value="me">ME</option><option value="en">EN</option><option value="fr">FR</option>
+      <option value="tr">TR</option><option value="it">IT</option><option value="ru">RU</option>
+    </select>
+    
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav" data-i18n-aria="nav.menu">☰</button>
+  </div>
+</header>
+
+<main id="main">
+  
+  <section class="hero small">
+    <div class="hero-bg" data-wiki="Cetinje"></div>
+    <div class="container hero-text">
+      <h1 data-i18n="about.title"></h1>
+      <p data-i18n="about.subtitle"></p>
+    </div>
+  </section>
+  
+  <section class="section">
+    <div class="container split">
+      <div>
+        <h2 data-i18n="about.whatT"></h2><div class="ornament left"></div>
+        <p class="lead" data-i18n="about.what"></p>
+        <h3 data-i18n="about.missionT"></h3><p data-i18n="about.mission"></p>
+      </div>
+      <div class="photo framed"><img data-wiki="Kotor" alt="Kotor" loading="lazy"></div>
+    </div>
+  </section>
+  
+  <section class="section sand">
+    <div class="container split">
+      <div>
+        <h2 data-i18n="about.whyT"></h2><div class="ornament left"></div>
+        <p class="lead" data-i18n="about.why"></p>
+      </div>
+      <div class="photo framed"><img data-wiki="Lake Skadar" alt="Skadarsko jezero" loading="lazy"></div>
+    </div>
+  </section>
+  
+  <section class="section">
+    <div class="container">
+      <h2 data-i18n="about.howT"></h2><div class="ornament"></div>
+      <ol class="grid steps">
+        <li class="feature"><span>1</span><h3 data-i18n="how.1"></h3><p data-i18n="how.1d"></p></li>
+        <li class="feature"><span>2</span><h3 data-i18n="how.2"></h3><p data-i18n="how.2d"></p></li>
+        <li class="feature"><span>3</span><h3 data-i18n="how.3"></h3><p data-i18n="how.3d"></p></li>
+        <li class="feature"><span>4</span><h3 data-i18n="how.4"></h3><p data-i18n="how.4d"></p></li>
+      </ol>
+    </div>
+  </section>
+  
+  <section class="section navy">
+    <div class="container split">
+      <div>
+        <h2 data-i18n="about.authT"></h2><div class="ornament left"></div>
+        <p class="lead" data-i18n="about.auth"></p>
+        <h3 data-i18n="about.persT"></h3><p data-i18n="about.pers"></p>
+      </div>
+      <div class="photo framed"><img data-wiki="Njeguši" alt="Njeguši" loading="lazy"></div>
+    </div>
+  </section>
+  
+  <section class="section center">
+    <h2 data-i18n="about.ctaTitle"></h2><div class="ornament"></div>
+    <a class="btn btn-gold" href="planner.html" data-i18n="about.cta"></a>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="logo" href="index.html">MNE<em>scape</em></a>
+      <p data-i18n="footer.desc"></p>
+    </div>
+    <nav class="footer-links" data-i18n-aria="nav.menu">
+      <a href="index.html" data-i18n="nav.home"></a> <a href="destinations.html" data-i18n="nav.destinations"></a> <a href="planner.html" data-i18n="nav.planner"></a>
+      <a href="favorites.html" data-i18n="nav.favorites"></a> <a href="about.html" data-i18n="nav.about"></a>
+    </nav>
+    <address>
+      <b data-i18n="footer.contact"></b>
+      <a href="mailto:hello@mnescape.me">hello@mnescape.me</a>
+      <a href="tel:+38233000000">+382 33 000 000</a>
+      <span data-i18n="footer.location"></span>
+      <span class="social">
+        <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+        <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+        <a href="https://www.youtube.com" target="_blank" rel="noopener" aria-label="YouTube">YT</a>
+      </span>
+    </address>
+  </div>
+  <p class="footer-bottom">© 2026 MNEscape</p>
+</footer>
+
+<dialog id="details" class="modal"></dialog>
+</body>
+</html>
